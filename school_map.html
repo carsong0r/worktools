@@ -138,7 +138,7 @@
     white-space: nowrap;
   }
   #district-select {
-    flex-shrink: 0; max-width: 44%; min-width: 0;
+    flex-shrink: 0; max-width: 50%; min-width: 0;
     font-size: 11px; line-height: 1.5;
     padding: 3px 6px; border-radius: 7px;
     color: #fff; background: rgba(255,255,255,0.20);
@@ -152,6 +152,7 @@
     background-size: 4px 4px, 4px 4px;
     background-repeat: no-repeat;
     padding-right: 20px;
+    text-overflow: ellipsis;
   }
   #district-select:hover { background-color: rgba(255,255,255,0.32); }
   #district-select:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
@@ -344,17 +345,17 @@
   .school-row.active .row-color { color: #fff; }
 
   .row-body {
-    flex: 1; padding: 9px 10px 9px 8px; min-width: 0;
+    flex: 1; padding: 5px 10px 5px 8px; min-width: 0;
   }
   .row-name {
-    font-size: 13px; color: var(--text-primary); line-height: 1.35;
+    font-size: 13px; color: var(--text-primary); line-height: 1.25;
     font-family: -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   /* 已永久歇業的機構：名稱以紅色標示 */
   .row-name.name-closed { color: #c62828; }
   .row-meta {
-    display: flex; align-items: center; gap: 5px; margin-top: 2px;
+    display: flex; align-items: center; gap: 5px; margin-top: 1px;
   }
   .type-badge {
     font-size: 10px; padding: 1px 6px; border-radius: 8px; font-weight: 400;
@@ -367,14 +368,19 @@
     font-size: 10px; color: var(--text-secondary);
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
+  /* 生效日期：緊貼在「學校／托兒所」標籤正下方（與標籤左緣對齊） */
+  .row-eff {
+    font-size: 9px; line-height: 1.1; color: var(--text-secondary);
+    white-space: nowrap; letter-spacing: -0.2px; margin-top: 1px;
+  }
 
   .row-actions {
-    display: flex; flex-direction: column; gap: 4px;
-    padding: 8px 8px 8px 4px; flex-shrink: 0;
+    display: flex; flex-direction: column; gap: 3px;
+    padding: 4px 8px 4px 4px; flex-shrink: 0;
   }
   .btn-locate {
     display: flex; align-items: center; gap: 3px;
-    padding: 5px 9px; background: var(--green); color: #fff;
+    padding: 4px 8px; background: var(--green); color: #fff;
     border: none; border-radius: 7px; font-size: 11px; font-weight: 500;
     cursor: pointer; transition: background 0.15s; white-space: nowrap;
   }
@@ -382,7 +388,7 @@
   .btn-locate:disabled { background: #7fb89e; }
   .btn-web {
     display: flex; align-items: center; gap: 3px;
-    padding: 5px 9px; background: transparent;
+    padding: 4px 8px; background: transparent;
     color: var(--text-secondary); border: 0.5px solid var(--border);
     border-radius: 7px; font-size: 11px; text-decoration: none;
     white-space: nowrap; transition: border-color 0.15s;
@@ -554,7 +560,7 @@
     <div class="drawer-title-row">
       <h2>📍 澳門學校及托兒所</h2>
       <label class="district-label" for="district-select">區份</label>
-      <select id="district-select" aria-label="按區份篩選" title="按區份篩選（選「全部」則按階段顯示）">
+      <select id="district-select" aria-label="按區份篩選" title="按區份篩選（選「全部」則按生效日期分組）">
         <option value="all">全部</option>
         <option value="黑沙環">黑沙環</option>
         <option value="筷子基">筷子基</option>
@@ -567,13 +573,13 @@
     </div>
     <div class="drawer-stats">
       <button type="button" class="stat-pill active" data-filter="all" aria-pressed="true" title="顯示全部（學校＋托兒所）">
-        <i class="ti ti-map-pin"></i> 全部 <strong>37</strong>
+        <i class="ti ti-map-pin"></i> 全部 <strong>86</strong>
       </button>
       <button type="button" class="stat-pill" data-filter="school" aria-pressed="false" title="只顯示學校（排除托兒所）">
-        <i class="ti ti-school"></i> 學校 <strong>25</strong>
+        <i class="ti ti-school"></i> 學校 <strong>61</strong>
       </button>
       <button type="button" class="stat-pill" data-filter="nursery" aria-pressed="false" title="只顯示托兒所">
-        <i class="ti ti-building"></i> 托兒所 <strong>12</strong>
+        <i class="ti ti-building"></i> 托兒所 <strong>25</strong>
       </button>
       <span class="stat-hint" id="stat-hint">目前：顯示全部</span>
     </div>
@@ -710,6 +716,81 @@
      (c) 培道中學小學部分教處已永久歇業，名稱按 Excel 寫法改為
          「培道中學小學部分教處（永久歇業）」，並以 closed:true 標記，清單中以紅色顯示
          （.row-name.name-closed）。定位仍沿用原 Google 地點與座標，僅作位置參考。
+
+  第四階段（2026-12-13 公布，2026-12-14 生效；19 間學校 + 7 間托兒所，全澳累計 86 間）：
+  （註：內部階段 id 為 5，對外顯示「第四階段」，排序與 anchor 計算沿用 id 遞減的既有邏輯。）
+  1. 名單及數量以衛生局新聞稿「12月14日起新增26間學校及托兒所門口設為禁煙地點」為準
+     （gov.mo 1288421，2026-12-13 12:00 發布）：19 校 + 7 托，累計 61 校、25 托、共 86 間。
+     機構名稱逐字照新聞稿（全角括號）；僅「培正中學 （路環校部）」在括號前多一個空格，
+     本表按全表慣例寫作「培正中學（路環校部）」，其餘一字未改。
+  2. 地址來源：教青局《學校清單 2026/2027 學年》（appl.dsej.gov.mo，需 -L 跟 301）、
+     聖若瑟教區中學官網「各校區地址」頁（第一至第四校）、濠江中學附屬小學官網聯絡頁、
+     培正中學（路環校部）官網聯絡頁（英文地址 Rua das Schimas, No. 252）、
+     聖安東尼幼稚園及幼兒院官網（黑沙環校舍）、工聯托兒所官網（童樂：石排灣居雅大廈）、
+     澳門明愛、教業托兒所、母親會聖約翰托兒所等機構頁。
+  3. 分校區分（易錯，逐一核對後才寫入）：
+     培華中學（氹仔海洋花園第二街90號，中學部）與既有「培華中學附屬小學暨幼稚園」
+     （氹仔米尼奧街93號）為不同校部，分列兩筆；
+     培正中學（高士德大馬路7號）與「培正中學（路環校部）」（路環紅荷路252號）分列兩筆；
+     鏡平學校（中學部）（馬場大馬路389號）與既有「鏡平學校（小學部）」（俾利喇街126-128A號）
+     分列兩筆；母親會聖約翰托兒所（高士德）（高士德大馬路26號）與既有「（新口岸）」分列兩筆；
+     培道中學（南灣分校）（南灣大馬路779號）與既有「培道中學氹仔分校」「培道中學小學部分教處
+     （永久歇業）」為三個不同校部。
+  4. 定位做法沿用三級（cid → place → coord），本階段 22 筆 cid、0 筆 place、4 筆 coord：
+     (a) 以 cid 綁定 Google 單一實體者（皆以嵌入頁回傳的名稱與地址逐一核對）：
+         培華中學 0x34017a9e8748f00b:0x319a63b7f437ca0e → 22.162760,113.543561；
+         培正中學 0x34017ae061e6bb0b:0xf181f18483d0145f → 22.201550,113.548233（Google 名「澳門培正中學」）；
+         母親會聖約翰托兒所（高士德）0x34017ae078c5e529:0xbfda03a8aece8aeb → 22.201564,113.548923；
+         澳門演藝學院 0x34017ade2cb5645d:0xce3e3b4b3271afac → 22.201078,113.549523；
+         全能寶寶 0x34017ae0cf755903:0x782155d263a3778a → 22.199282,113.547033（塔石街37號）；
+         全能寶寶2 0x34017b7f5fc85715:0x91d863cc26fa63e4 → 22.199734,113.545998（沙嘉都喇賈罷麗街21號）；
+         濠江中學附屬小學 0x34017ae13a0785c1:0xb8ed5d15c5ba03bc → 22.199668,113.545008；
+         慈幼中學 0x34017af1fef70209:0x7b762a65245b110c → 22.190001,113.537112；
+         聖若瑟教區中學第二校 0x34017b006c5e1db9:0xf90271c497accc9e → 22.191143,113.536904；
+         教業托兒所（林茂塘）0x34017b00558163fd:0x1fade94e64997f24 → 22.211341,113.543418；
+         鄭觀應公立學校 0x34017b1842e391ab:0xa6d1a7a0e04d330d → 22.213507,113.544758；
+         明愛托兒所 0x34017b19a5bfeb57:0xaf31ea426063a5d4 → 22.213445,113.545184；
+         聖安東尼幼兒院 0x34017b23f9bccc47:0xac1867ec1946e394 → 22.209271,113.554738；
+         聖羅撒女子中學中文部 0x34017ae8a026eaa3:0xb8a6a7e7e8f4d07c → 22.192959,113.544334；
+         聖若瑟教區中學第四校 0x34017aef64b68909:0x7f61cff239f4590a → 22.193561,113.540877；
+         海暉學校 0x34017b22ce9b5c33:0xa3bd1384f08b9401 → 22.214471,113.551036；
+         鏡平學校（中學部）0x34017b231ba89bfd:0x90fcf2b7337e7c43 → 22.212707,113.552531；
+         聖公會中學（澳門）0x34017aa6170532ed:0x12f81e4d0649370f → 22.162064,113.559680；
+         傳承國際學校 0x340171c1faf53bd3:0xf4f2d06c7de29b0f → 22.128279,113.554830；
+         石排灣公立學校 0x340171d8122afdef:0x20082dc59dcdfa82 → 22.128777,113.560631；
+         工聯童樂托兒所 0x340171b6fd958377:0x830542dfbee9c020 → 22.130122,113.560192；
+         九澳聖若瑟學校 0x34016fe79ea3771d:0x17f5d2ab1df369bd → 22.132800,113.582062。
+     (b) 4 筆以 coord 座標釘點（Google 無該機構地點或名稱查詢會落錯）：
+         福建學校（台山李寶椿街，名稱查詢只回「李寶椿街」巴士站）22.212487,113.545104，zoom 18；
+         培道中學（南灣分校）（南灣大馬路779號，名稱查詢一律落羅理基博士大馬路正校）22.192985,113.542869，zoom 18；
+         培正中學（路環校部）（路環紅荷路252號，Google 無此校部，查詢一律落高士德正校）22.127038,113.555004，zoom 18；
+         雷鳴道主教紀念學校（路環九澳聖母馬路，Google 只收錄同址的九澳聖若瑟學校）22.133346,113.582307，zoom 18。
+         四筆座標均取自 OpenStreetMap 圖徵（培正中學（路環校部）與福建學校以 Photon 地理編碼取得，
+         雷鳴道主教紀念學校取九澳村路校舍圖徵），並與官網地址核對。
+  5. 兩個「同名不同址」的處理：
+     教業托兒所有兩處——大炮台街（舊所）與林茂塘（泉福翡翠），本筆為後者，
+     以「林茂海邊大馬路泉福翡翠」查詢取得 cid，避免釘在大炮台街；
+     聖安東尼幼兒院與聖安東尼幼稚園同處勞動節大馬路214號裕華大廈（地下／地下及一樓），
+     Google 僅收錄「聖安東尼幼稚園」，故沿用該 cid 定位，機構名稱以本表為準。
+  6. 區份：沿用既有七類，按地址所在堂區對應——培華中學、聖公會中學（澳門）→ 氹仔；
+     慈幼中學、聖若瑟教區中學第二校 → 風順堂；教業托兒所（林茂塘）→ 筷子基；
+     福建學校、鄭觀應公立學校、明愛托兒所、聖安東尼幼兒院、海暉學校、鏡平學校（中學部）→ 黑沙環；
+     其餘九筆（高士德、塔石街、沙嘉都喇賈罷麗街、亞豐素雅布基街、南灣、大堂街一帶）→ 塔石。
+     路環首次納入名單（培正中學（路環校部）、傳承國際學校、石排灣公立學校、
+     工聯童樂托兒所、九澳聖若瑟學校、雷鳴道主教紀念學校，共 6 間）；海傍仍無納入機構。
+  7. 統計由資料自動計算（86／61／25），三個膠囊與區份下拉均無需改數字；
+     階段橫條的分界計算改為取實際最大 id（原本硬編碼 4），日後再加階段不必再改迴圈。
+  8. 2026-12-13 起對外不再顯示「試行／第一／第二／第三／第四階段」字樣，一律只寫生效日期：
+     (a) 五條橫條的標題改為「2026年12月14日生效 · 26 所」這種寫法（buildPhaseGroup 的 phaseLabel）；
+     (b) 每一列在「學校／托兒所」標籤正下方標出該機構的生效日期（.row-eff），
+         地址緊接標籤之後、日期另起一行（2026-12-13 第二次調整，原本日期與標籤疊放
+         會把地址推開），日期由 PHASE_DATES 對應，資料本身不重複存放；
+     (c) 選定單一區份時，清單改為「學校優先、托兒所在後」，同類別內按生效日期新→舊，
+         日期相同沿用原次序；列號改依畫面次序重編（原本依 schoolRows 索引會與畫面不符）。
+     (d) 區份下拉的每個選項後方附上該區筆數（全部（86）／黑沙環（29）…），由 allSchools
+         即時統計；列高同步壓縮（.row-body 與 .row-actions 內距 9px/8px → 5px/4px），
+         同一畫面可多見 2–3 列。
+     內部階段 id 1–5 仍保留，只作分組、排序與橫條 anchor 計算之用，不再出現在畫面上。
 -->
 <div id="map-wrap" onclick="closeDrawer()">
   <iframe id="gis-map"
@@ -744,6 +825,19 @@ const phase4Names = [
   "德明學校", "菜農子弟學校", "新華學校（中學部）", "中葡職業技術學校", "聖保祿學校",
   "包剪揼托兒所", "母親會聖約翰托兒所（新口岸）", "澳門蒙特梭利幼兒中心",
   "同善堂第三托兒所", "澳門福建婦誼第一托兒所", "婦聯第一托兒所"
+];
+
+// Phase 5 names (2026年12月14日起生效，must match exactly)
+// 依據 gov.mo 1288421：19 間學校 + 7 間托兒所。名稱逐字照新聞稿，
+// 僅「培正中學 （路環校部）」括號前多餘空格已去除（全表統一寫法）。
+const phase5Names = [
+  "培華中學", "培正中學", "母親會聖約翰托兒所（高士德）", "澳門演藝學院",
+  "全能寶寶", "全能寶寶2", "濠江中學附屬小學", "慈幼中學", "聖若瑟教區中學第二校",
+  "教業托兒所（林茂塘）", "福建學校", "鄭觀應公立學校", "明愛托兒所",
+  "培道中學（南灣分校）", "聖安東尼幼兒院", "聖羅撒女子中學中文部",
+  "聖若瑟教區中學第四校", "海暉學校", "鏡平學校（中學部）", "聖公會中學（澳門）",
+  "培正中學（路環校部）", "傳承國際學校", "石排灣公立學校", "工聯童樂托兒所",
+  "九澳聖若瑟學校", "雷鳴道主教紀念學校"
 ];
 
 const allSchools = [
@@ -818,22 +912,109 @@ const allSchools = [
   { name: "同善堂第三托兒所", district: "黑沙環", search: "同善堂第三托兒所 馬場北路如意廣場寶豐閣", addr: "澳門馬場北路如意廣場寶豐閣68號地下", url: "https://www.tst.org.mo/index.php/our-services/our-services-4", type: "nursery", cid: "0x34017b232cfd1d71:0x696a36401694522c", coord: "22.2142628,113.5528950" },
   { name: "澳門福建婦誼第一托兒所", district: "黑沙環", search: "澳門福建婦誼第一托兒所 市場街320號民安新邨", addr: "澳門市場街320號民安新邨第一座1樓A1及AC1座", url: "https://www.ias.gov.mo/zh/social-service-facilities/social-service-facilities-under-swb-all?first=B0&isSubsidized=all&second=B1&third=6654d327-211c-1a7c-00f8-8dbc254fe7cd", type: "nursery", linkType: "info", coord: "22.2117865,113.5518594" },
   { name: "婦聯第一托兒所", district: "黑沙環", search: "婦聯第一托兒所 區神父街273號八達新邨", addr: "澳門區神父街273號八達新邨地下", url: "https://www.womenchildcare.com.mo/", type: "nursery", cid: "0x34017b00438816f5:0xc25896a772945754", coord: "22.2056059,113.5528081", zoom: 18 },
+
+  // ── 第四階段（2026年12月14日起；內部 id 5）：19 間學校 + 7 間托兒所 ──
+  // 名單依據：衛生局／澳門特區政府入口網站公告（2026-12-13 公布，2026-12-14 生效，累計 86 間）
+  // 地址依據：教青局《學校清單 2026/2027 學年》、聖若瑟教區中學官網校區頁、各校／機構官網
+  // 定位依據：以 Google 嵌入頁取得 cid 並回查名稱／地址；Google 無地點者用 OSM 座標（coord）
+  { name: "培華中學", district: "氹仔", search: "培華中學 氹仔海洋花園第二街90號", addr: "氹仔海洋花園第二街90號", url: "http://www.puiva.edu.mo", type: "school", cid: "0x34017a9e8748f00b:0x319a63b7f437ca0e", coord: "22.1627600,113.5435609" },
+  { name: "培正中學", district: "塔石", search: "培正中學 高士德大馬路7號", addr: "澳門高士德大馬路7號", url: "https://www.puiching.edu.mo/", type: "school", cid: "0x34017ae061e6bb0b:0xf181f18483d0145f", coord: "22.2015497,113.5482328" },
+  // 與既有「母親會聖約翰托兒所（新口岸）」為不同校所，此筆在高士德大馬路26號
+  { name: "母親會聖約翰托兒所（高士德）", district: "塔石", search: "母親會聖約翰托兒所 高士德大馬路26號", addr: "澳門高士德大馬路26號地下、一樓及二樓", url: "http://www.odm.org.mo", type: "nursery", cid: "0x34017ae078c5e529:0xbfda03a8aece8aeb", coord: "22.2015640,113.5489230" },
+  { name: "澳門演藝學院", district: "塔石", search: "澳門演藝學院 高士德大馬路14-16號", addr: "澳門高士德大馬路14-16號", url: "https://www.cons.gov.mo/", type: "school", cid: "0x34017ade2cb5645d:0xce3e3b4b3271afac", coord: "22.2010780,113.5495230" },
+  // 全能寶寶、全能寶寶2 為兩間獨立托兒所（半日班／全日班），同屬望德堂區
+  { name: "全能寶寶", district: "塔石", search: "全能寶寶托兒所 塔石街37號", addr: "澳門塔石街37號地下", url: "https://www.ias.gov.mo/zh/social-service-facilities/social-service-facilities-under-swb-all?first=B0&isSubsidized=all&second=B1", type: "nursery", linkType: "info", cid: "0x34017ae0cf755903:0x782155d263a3778a", coord: "22.1992824,113.5470329" },
+  { name: "全能寶寶2", district: "塔石", search: "全能寶寶2 沙嘉都喇賈罷麗街21號", addr: "澳門沙嘉都喇賈罷麗街21號信託大廈地下A", url: "https://www.ias.gov.mo/zh/social-service-facilities/social-service-facilities-under-swb-all?first=B0&isSubsidized=all&second=B1", type: "nursery", linkType: "info", cid: "0x34017b7f5fc85715:0x91d863cc26fa63e4", coord: "22.1997340,113.5459975" },
+  // 濠江中學附屬小學（亞豐素雅布基街）與中學部（亞馬喇馬路）為不同校部，此筆為小學部
+  { name: "濠江中學附屬小學", district: "塔石", search: "濠江中學附屬小學 亞豐素雅布基街25-27號", addr: "澳門亞豐素雅布基街25-27號", url: "http://www.houkong.edu.mo/hkps/", type: "school", cid: "0x34017ae13a0785c1:0xb8ed5d15c5ba03bc", coord: "22.1996680,113.5450080" },
+  { name: "慈幼中學", district: "風順堂", search: "慈幼中學 風順堂街16號", addr: "澳門風順堂街16號", url: "http://www.ism.edu.mo", type: "school", cid: "0x34017af1fef70209:0x7b762a65245b110c", coord: "22.1900008,113.5371115" },
+  // 聖若瑟教區中學各校部：第一校望德聖母堂前地、第二校風順堂上街、第三校天神巷、第四校大堂街
+  { name: "聖若瑟教區中學第二校", district: "風順堂", search: "聖若瑟教區中學第二校 風順堂上街1號", addr: "澳門風順堂上街1號", url: "https://www.cdsj.edu.mo/", type: "school", cid: "0x34017b006c5e1db9:0xf90271c497accc9e", coord: "22.1911430,113.5369043" },
+  // 教業托兒所有兩處：大炮台街（舊所）與林茂塘（泉福翡翠）；此筆為林茂塘
+  { name: "教業托兒所（林茂塘）", district: "筷子基", search: "教業托兒所 林茂海邊大馬路泉福翡翠", addr: "澳門林茂海邊大馬路J地段泉福翡翠地下及一樓", url: "https://www.kaoyip.edu.mo/", type: "nursery", cid: "0x34017b00558163fd:0x1fade94e64997f24", coord: "22.2113408,113.5434181" },
+  // Google 無「福建學校」地點（名稱查詢只回李寶椿街巴士站），故用座標釘點
+  { name: "福建學校", district: "黑沙環", search: "福建學校 台山李寶椿街", addr: "澳門台山李寶椿街", url: "http://www.efk.edu.mo", type: "school", coord: "22.2124870,113.5451040", zoom: 18 },
+  { name: "鄭觀應公立學校", district: "黑沙環", search: "鄭觀應公立學校 台山菜園涌邊街", addr: "澳門台山菜園涌邊街", url: "http://www.eozgy.k12.edu.mo/", type: "school", cid: "0x34017b1842e391ab:0xa6d1a7a0e04d330d", coord: "22.2135074,113.5447584" },
+  { name: "明愛托兒所", district: "黑沙環", search: "明愛托兒所 台山菜園涌邊街343號", addr: "澳門台山菜園涌邊街343號", url: "https://www.caritas.org.mo/", type: "nursery", cid: "0x34017b19a5bfeb57:0xaf31ea426063a5d4", coord: "22.2134450,113.5451837" },
+  // 培道中學南灣分校（南灣大馬路779號）與氹仔分校、已歇業的美麗街分教處為三個不同校部；
+  // Google 名稱查詢一律落羅理基博士大馬路正校，故用座標釘點
+  { name: "培道中學（南灣分校）", district: "塔石", search: "培道中學 南灣大馬路779號", addr: "澳門南灣大馬路779號", url: "https://www.pooito.edu.mo/kindergarten", type: "school", coord: "22.1929850,113.5428688", zoom: 18 },
+  // 聖安東尼幼兒院與幼稚園同處裕華大廈；Google 只收錄「聖安東尼幼稚園」，故沿用該 cid
+  { name: "聖安東尼幼兒院", district: "黑沙環", search: "聖安東尼幼兒院 勞動節大馬路214號裕華大廈", addr: "澳門勞動節大馬路214號裕華大廈地下", url: "https://www.stanthonysmacau.com/", type: "nursery", cid: "0x34017b23f9bccc47:0xac1867ec1946e394", coord: "22.2092706,113.5547379", zoom: 18 },
+  { name: "聖羅撒女子中學中文部", district: "塔石", search: "聖羅撒女子中學中文部 南灣家辣堂街21號", addr: "澳門南灣家辣堂街21號", url: "http://www.santarosasc.edu.mo", type: "school", cid: "0x34017ae8a026eaa3:0xb8a6a7e7e8f4d07c", coord: "22.1929591,113.5443338" },
+  { name: "聖若瑟教區中學第四校", district: "塔石", search: "聖若瑟教區中學第四校 大堂街17號", addr: "澳門大堂街17號", url: "https://www.cdsj.edu.mo/", type: "school", cid: "0x34017aef64b68909:0x7f61cff239f4590a", coord: "22.1935611,113.5408765" },
+  { name: "海暉學校", district: "黑沙環", search: "海暉學校 關閘廣場新寶花園二樓", addr: "澳門關閘廣場新寶花園二樓", url: "http://www.hoifai.edu.mo", type: "school", cid: "0x34017b22ce9b5c33:0xa3bd1384f08b9401", coord: "22.2144710,113.5510360" },
+  // 鏡平學校（中學部）在馬場大馬路389號，與既有「（小學部）」（俾利喇街）為不同校部
+  { name: "鏡平學校（中學部）", district: "黑沙環", search: "鏡平學校 中學部 馬場大馬路389號", addr: "澳門馬場大馬路389號", url: "http://www.keangpeng.edu.mo", type: "school", cid: "0x34017b231ba89bfd:0x90fcf2b7337e7c43", coord: "22.2127065,113.5525307" },
+  { name: "聖公會中學（澳門）", district: "氹仔", search: "聖公會中學 澳門 北安徐日昇寅公馬路109-117號", addr: "氹仔北安徐日昇寅公馬路109-117號", url: "http://www.acm.edu.mo", type: "school", cid: "0x34017aa6170532ed:0x12f81e4d0649370f", coord: "22.1620643,113.5596795" },
+  // 培正中學（路環校部）2024/2025 學年設立，地址為路環紅荷路252號（Rua das Schimas, No.252）；
+  // Google 尚未收錄此校部（查詢一律落高士德正校），故用 OSM 校舍圖徵座標
+  { name: "培正中學（路環校部）", district: "路環", search: "培正中學 路環校部 紅荷路252號", addr: "路環紅荷路252號", url: "https://coloane.puiching.edu.mo/", type: "school", coord: "22.1270380,113.5550040", zoom: 18 },
+  { name: "傳承國際學校", district: "路環", search: "傳承國際學校 路環聯生填海區石排灣馬路地段12a", addr: "路環聯生填海區鄰近石排灣馬路之地段12a", url: "https://www.generations.edu.mo/", type: "school", cid: "0x340171c1faf53bd3:0xf4f2d06c7de29b0f", coord: "22.1282792,113.5548297" },
+  { name: "石排灣公立學校", district: "路環", search: "石排灣公立學校 蝴蝶谷大馬路CN6a地段", addr: "路環石排灣蝴蝶谷大馬路CN6a地段", url: "http://www.eospv.k12.edu.mo", type: "school", cid: "0x340171d8122afdef:0x20082dc59dcdfa82", coord: "22.1287767,113.5606306" },
+  { name: "工聯童樂托兒所", district: "路環", search: "工聯童樂托兒所 石排灣蝴蝶谷大馬路居雅大廈", addr: "路環石排灣蝴蝶谷大馬路居雅大廈第三座松苑地下", url: "https://www.faomnursery.com/", type: "nursery", cid: "0x340171b6fd958377:0x830542dfbee9c020", coord: "22.1301220,113.5601916" },
+  { name: "九澳聖若瑟學校", district: "路環", search: "九澳聖若瑟學校 路環九澳村聖母馬路1151號", addr: "路環九澳村聖母馬路1151號", url: "http://www.sjkaho.edu.mo", type: "school", cid: "0x34016fe79ea3771d:0x17f5d2ab1df369bd", coord: "22.1327997,113.5820618" },
+  // 雷鳴道主教紀念學校與九澳聖若瑟學校同處九澳村（相鄰校舍）；Google 只收錄後者，故用座標釘點
+  { name: "雷鳴道主教紀念學校", district: "路環", search: "雷鳴道主教紀念學校 路環九澳聖母馬路", addr: "路環九澳聖母馬路", url: "http://www.edlv.edu.mo", type: "school", coord: "22.1333460,113.5823070", zoom: 18 },
 ];
 
 // Split into phases
-const phase1Schools = allSchools.filter(s => phase1Names.includes(s.name));
-const phase4Schools = allSchools.filter(s => phase4Names.includes(s.name));
-const phase3Schools = allSchools.filter(s => phase3Names.includes(s.name) && !phase4Names.includes(s.name));
-const phase2Schools = allSchools.filter(s => !phase1Names.includes(s.name) && !phase3Names.includes(s.name) && !phase4Names.includes(s.name));
+// 每個階段內一律「學校在上、托兒所在下」（特殊教育學校計入學校）；
+// sort 為穩定排序，同類別者維持新聞稿原有次序，不會打亂既有排列。
+const byTypeOrder = (a, b) => (a.type === 'nursery' ? 1 : 0) - (b.type === 'nursery' ? 1 : 0);
+
+// 各階段生效日期：對外一律以日期表示，不再顯示「第X階段」字樣。
+// 內部 id 仍保留 1–5，只作排序與分組鍵使用。
+const PHASE_DATES = {
+  1: '2025-11-24', // 4 間（3 校 + 1 托）
+  2: '2026-05-25', // 12 間（8 校 + 4 托）
+  3: '2026-11-16', // 21 間（14 校 + 7 托）
+  4: '2026-11-30', // 23 間（17 校 + 6 托）
+  5: '2026-12-14'  // 26 間（19 校 + 7 托）
+};
+// 2026-12-14 → 2026年12月14日
+function cnDate(iso) {
+  const [y, m, d] = String(iso || '').split('-');
+  if (!y || !m || !d) return '';
+  return `${y}年${Number(m)}月${Number(d)}日`;
+}
+// 每筆機構掛上生效日期（列內顯示與排序都用它）
+const phaseDateByName = new Map();
+[[phase1Names, 1], [phase3Names, 3], [phase4Names, 4], [phase5Names, 5]]
+  .forEach(([names, id]) => names.forEach(n => phaseDateByName.set(n, PHASE_DATES[id])));
+allSchools.forEach(s => {
+  // 不在 1／3／4／5 名單者即第一階段（2026-05-25），與下方 phase2Schools 的取法一致
+  s.effDate = phaseDateByName.get(s.name) || PHASE_DATES[2];
+});
+
+// 區份下拉：每個選項後方標出該區納入的筆數（「全部」＝總筆數），
+// 方便派員巡查前先看各區規模；數字由資料計算，增刪機構不必手改選單。
+(function fillDistrictCounts() {
+  const sel = document.getElementById('district-select');
+  if (!sel) return;
+  const tally = new Map();
+  allSchools.forEach(s => tally.set(s.district, (tally.get(s.district) || 0) + 1));
+  Array.from(sel.options).forEach(opt => {
+    const isAll = opt.value === 'all';
+    const n = isAll ? allSchools.length : (tally.get(opt.value) || 0);
+    opt.textContent = `${isAll ? '全部' : opt.value}（${n}）`;
+  });
+})();
+const phase1Schools = allSchools.filter(s => phase1Names.includes(s.name)).sort(byTypeOrder);
+const phase5Schools = allSchools.filter(s => phase5Names.includes(s.name)).sort(byTypeOrder);
+const phase4Schools = allSchools.filter(s => phase4Names.includes(s.name) && !phase5Names.includes(s.name)).sort(byTypeOrder);
+const phase3Schools = allSchools.filter(s => phase3Names.includes(s.name) && !phase4Names.includes(s.name) && !phase5Names.includes(s.name)).sort(byTypeOrder);
+const phase2Schools = allSchools.filter(s => !phase1Names.includes(s.name) && !phase3Names.includes(s.name) && !phase4Names.includes(s.name) && !phase5Names.includes(s.name)).sort(byTypeOrder);
 
 // 各階段的新聞公告（澳門特區政府入口網站），供橫條右側「新聞」按鈕使用。
-// 以內部階段 id 對應（1＝試行階段、2＝第一階段、3＝第二階段、4＝第三階段）；
-// 對應關係已依新聞稿內文核對：4 間 / 12 間 / 21 間 / 23 間。
+// 以內部階段 id 對應（1＝試行階段、2＝第一階段、3＝第二階段、4＝第三階段、5＝第四階段）；
+// 對應關係已依新聞稿內文核對：4 間 / 12 間 / 21 間 / 23 間 / 26 間。
 const PHASE_NEWS = {
   1: 'https://www.gov.mo/zh-hant/news/1195628/', // 試行階段（2025-11-24 生效，3 校 + 1 托）
   2: 'https://www.gov.mo/zh-hant/news/1238511/', // 第一階段（2026-05-25 生效，8 校 + 4 托）
   3: 'https://www.gov.mo/zh-hant/news/1281936/', // 第二階段（2026-11-16 生效，14 校 + 7 托）
-  4: 'https://www.gov.mo/zh-hant/news/1285565/'  // 第三階段（2026-11-30 生效，17 校 + 6 托）
+  4: 'https://www.gov.mo/zh-hant/news/1285565/', // 第三階段（2026-11-30 生效，17 校 + 6 托）
+  5: 'https://www.gov.mo/zh-hant/news/1288421/'  // 第四階段（2026-12-14 生效，19 校 + 7 托）
 };
 
 // 統計數字由資料自動計算（特殊教育學校計入「學校」），避免日後增刪資料時漏改
@@ -885,7 +1066,7 @@ let typeFilter = 'all';   // 'all' | 'school' | 'nursery'
 let isFiltering = false;  // 是否處於任何篩選狀態（類型或關鍵字）
 // 只有「關鍵字搜尋」才自動展開所有命中階段、允許各階段獨立開闔；
 // 僅切換類型（學校／托兒所）時，階段橫條仍沿用上下分組 + 單一階段展開的規則，
-// 否則四個階段全部展開會使分界落在最舊的階段、橫條全擠到上方。
+// 否則五個階段全部展開會使分界落在最舊的階段、橫條全擠到上方。
 let isSearchMode = false;
 
 // ── 區份篩選（全部／黑沙環／筷子基／塔石／風順堂／海傍／氹仔／路環）──
@@ -895,7 +1076,7 @@ const districtSelect = document.getElementById('district-select');
 const districtList = document.getElementById('district-list');
 let districtFilter = 'all';
 let isDistrictMode = false;
-// 初始統計（區份＝全部 → 全澳 60 筆）
+// 初始統計（區份＝全部 → 全澳 86 筆）
 refreshStatCounts();
 
 // 類型比對：特殊教育學校歸入「學校」（與統計數字一致）
@@ -933,19 +1114,20 @@ const phaseGroups = [];
 const phaseBars = [];
 const barTop = document.getElementById('phase-bar-top');
 const barBottom = document.getElementById('phase-bar-bottom');
-// 預設展開的階段索引（最新階段；階段已逆向排列，第三階段在最上方＝索引 0）
+// 預設展開的階段索引（最新階段；階段已逆向排列，第四階段在最上方＝索引 0）
 const DEFAULT_PHASE_INDEX = 0;
 // 目前作為分界的階段（上方組的最後一條＝展開中的階段）
-let activePhaseId = 4;
+let activePhaseId = 5;
 
 // Detect touch/mobile device
 const isMobile = window.matchMedia('(hover: none) and (pointer: coarse)').matches
   || ('ontouchstart' in window && navigator.maxTouchPoints > 0);
 
 // 依目前展開的階段重排橫條：
-//   上方組＝第三階段 → 分界階段（遞減）；下方組＝分界階段以下 → 試行階段（遞減）
+//   上方組＝最新階段 → 分界階段（遞減）；下方組＝分界階段以下 → 試行階段（遞減）
 //   分界階段取「已展開階段中編號最小者」，確保所有展開中的階段都在上方、緊貼內容；
 //   若全部收合，沿用上一次的分界。
+//   最新階段的 id 由資料實際最大值決定（目前 5＝第四階段），日後再加階段不必改迴圈。
 function layoutPhaseBars() {
   const expanded = phaseGroups.filter(g => g.classList.contains('expanded'));
   if (expanded.length) {
@@ -953,11 +1135,12 @@ function layoutPhaseBars() {
   }
   const anchor = activePhaseId;
   const byId = id => phaseBars.find(b => Number(b.dataset.id) === id);
+  const maxId = phaseBars.reduce((m, b) => Math.max(m, Number(b.dataset.id)), 0);
 
   barTop.textContent = '';
   barBottom.textContent = '';
 
-  for (let id = 4; id >= anchor; id--) {
+  for (let id = maxId; id >= anchor; id--) {
     const b = byId(id);
     if (b) barTop.appendChild(b);
   }
@@ -992,6 +1175,7 @@ function createRowElement(s, globalIdx, displayNo) {
         <span class="type-badge ${typeBadge[s.type]}">${typeLabel[s.type]}</span>
         <span class="row-addr">${s.addr}</span>
       </div>
+      <div class="row-eff">${cnDate(s.effDate)}生效</div>
     </div>
     <div class="row-actions">
       <button class="btn-locate" id="btn-${globalIdx}" onclick="event.stopPropagation(); locateOnMap(${globalIdx})">
@@ -1037,7 +1221,7 @@ function buildPhaseGroup(phaseSchools, phaseLabel, defaultExpanded, phaseId) {
   news.href = PHASE_NEWS[phaseId] || '#';
   news.target = '_blank';
   news.rel = 'noopener';
-  news.title = `開啟「${phaseLabel.replace(/\s*\(.*$/, '')}」新聞公告（新視窗）`;
+  news.title = `開啟「${phaseLabel}」新聞公告（新視窗）`;
   news.setAttribute('aria-label', `${phaseLabel} 新聞公告`);
   news.innerHTML = '<i class="ti ti-news"></i><span>新聞</span>';
   news.addEventListener('click', (e) => e.stopPropagation());
@@ -1104,16 +1288,18 @@ function buildPhaseGroup(phaseSchools, phaseLabel, defaultExpanded, phaseId) {
   return group;
 }
 
-// 建立階段分組：逆向排列，最新（第三階段）在最上方
-// 顯示名稱（2026-11-29 調整）：phase4＝第三階段、phase3＝第二階段、phase2＝第一階段、phase1＝試行階段；
-// 內部 id 仍為 4/3/2/1（橫條排序與 anchor 計算依此），僅對外文字改變。
-phaseGroups.push(buildPhaseGroup(phase4Schools, '第三階段 (2026年11月30日)', true, 4));
-phaseGroups.push(buildPhaseGroup(phase3Schools, '第二階段 (2026年11月16日)', false, 3));
-phaseGroups.push(buildPhaseGroup(phase2Schools, '第一階段 (2026年5月25日)', false, 2));
-phaseGroups.push(buildPhaseGroup(phase1Schools, '試行階段 (2025年11月24日)', false, 1));
+// 建立階段分組：逆向排列，最新（2026年12月14日）在最上方
+// 對外不再顯示「試行／第一／第二／第三／第四階段」，一律只寫生效日期；
+// 內部 id 仍為 5/4/3/2/1（橫條排序與 anchor 計算依此）。
+const phaseBarLabel = id => `${cnDate(PHASE_DATES[id])}生效`;
+phaseGroups.push(buildPhaseGroup(phase5Schools, phaseBarLabel(5), true, 5));
+phaseGroups.push(buildPhaseGroup(phase4Schools, phaseBarLabel(4), false, 4));
+phaseGroups.push(buildPhaseGroup(phase3Schools, phaseBarLabel(3), false, 3));
+phaseGroups.push(buildPhaseGroup(phase2Schools, phaseBarLabel(2), false, 2));
+phaseGroups.push(buildPhaseGroup(phase1Schools, phaseBarLabel(1), false, 1));
 
 phaseGroups.forEach(g => list.appendChild(g));
-// 初始分組：第三階段展開，其餘三條橫條固定於下方
+// 初始分組：第四階段展開，其餘四條橫條固定於下方
 syncPhaseBars();
 layoutPhaseBars();
 
@@ -1124,7 +1310,7 @@ function applyFilters() {
   const q = String(searchInput.value || '').trim();
   isSearching = q.length > 0;
 
-  // 搜尋是獨立的全域模式：不分區份、不分階段、不分類型，只在全部 60 筆裡找符合者，
+  // 搜尋是獨立的全域模式：不分區份、不分階段、不分類型，只在全部 86 筆裡找符合者，
   // 命中結果以一條連續清單呈現。因此開始搜尋時把區份與類型歸零，
   // 並在搜尋期間停用這兩個控制項，避免出現「選了卻不影響結果」的錯覺。
   if (isSearching) {
@@ -1165,9 +1351,12 @@ function applyFilters() {
     phaseGroups.forEach(g => { g.style.display = 'none'; });
     districtList.classList.add('active');
 
+    // 編號必須依「畫面顯示次序」給（區份視圖已改為學校優先、托兒所在後，
+    // 與 schoolRows 的索引次序不同），故走訪 #district-list 的實際子節點。
     let seq = 0;
-    schoolRows.forEach((r, idx) => {
-      if (!r) return;
+    Array.from(districtList.children).forEach(r => {
+      const idx = Number(r.id.slice(4));   // 'row-'
+      if (!Number.isInteger(idx) || !schoolRows[idx]) return;
       const on = hitMap[idx];
       r.style.display = on ? '' : 'none';
       if (on) r.querySelector('.row-color').textContent = ++seq;
@@ -1193,7 +1382,7 @@ function applyFilters() {
         else if (hit) numEl.textContent = hits;
       });
       g.style.display = (isFiltering && hits === 0) ? 'none' : '';
-      // 筆數顯示在固定的橫條上（橫條本身不隱藏，四個階段長期可見）
+      // 筆數顯示在固定的橫條上（橫條本身不隱藏，五個階段長期可見）
       bar.querySelector('.phase-count').textContent = (isFiltering ? hits : g._rows.length) + ' 所';
       bar.classList.toggle('dim', isFiltering && hits === 0);
     });
@@ -1224,7 +1413,7 @@ function applyFilters() {
   } else if (isSearchMode) {
     searchStatus.textContent = total === 0
       ? `查無符合「${q}」的結果`
-      : `找到 ${total} 間符合「${q}」· 已不分區份與階段`;
+      : `找到 ${total} 間符合「${q}」· 已不分區份`;
   } else if (noResult) {
     searchStatus.textContent = typeLabelText
       ? `${districtFilter}區查無${typeLabelText}`
@@ -1232,7 +1421,7 @@ function applyFilters() {
   } else if (isDistrictMode) {
     searchStatus.textContent = `${districtFilter}區：${total} 間`
       + (typeLabelText ? `（僅${typeLabelText}）` : '')
-      + ' · 選「全部」回復分階段';
+      + ' · 選「全部」回復全澳';
   } else {
     searchStatus.textContent = typeFilter === 'school'
       ? `顯示 ${total} 間學校（已排除托兒所）`
@@ -1240,7 +1429,7 @@ function applyFilters() {
   }
 }
 
-// 清單的三種歸屬模式（只在模式切換時真正搬動節點，避免每次輸入都重排 60 個節點）：
+// 清單的三種歸屬模式（只在模式切換時真正搬動節點，避免每次輸入都重排 86 個節點）：
 //   'phase'    全部 → 依 _home（原階段容器）與 _no（原次序）歸位
 //   'district' 單一區份 → 只把該區的列移入 #district-list
 //   'search'   關鍵字搜尋 → 全部列依階段新→舊次序移入 #district-list，僅命中者顯示
@@ -1266,9 +1455,20 @@ function syncRoster(mode) {
     return;
   }
   if (mode === 'district') {
+    // 區份視圖一律「學校優先、托兒所排後」；同一類別內按生效日期新→舊，
+    // 日期相同則沿用原次序（階段由新至舊、同階段學校在前），排序穩定可預期。
+    const picked = [];
     schoolRows.forEach((r, idx) => {
-      if (r && schools[idx].district === districtFilter) districtList.appendChild(r);
+      if (r && schools[idx].district === districtFilter) picked.push({ r, s: schools[idx], idx });
     });
+    picked.sort((a, b) => {
+      const byType = (a.s.type === 'nursery' ? 1 : 0) - (b.s.type === 'nursery' ? 1 : 0);
+      if (byType) return byType;
+      const byDate = String(b.s.effDate || '').localeCompare(String(a.s.effDate || ''));
+      if (byDate) return byDate;
+      return a.idx - b.idx;
+    });
+    picked.forEach(p => districtList.appendChild(p.r));
     return;
   }
   schoolRows.forEach(r => { if (r) districtList.appendChild(r); });
@@ -1358,7 +1558,7 @@ function locateOnMap(idx) {
 
 // 側邊欄重置為預設狀態的函數
 // （類型篩選：保留篩選結果與目前展開的階段；關鍵字搜尋：重新展開命中階段；
-//   完全無篩選：還原為最新（第四）階段展開）
+//   完全無篩選：還原為最新階段（第四階段）展開）
 function resetDrawerContent() {
   applyFilters();
 }
