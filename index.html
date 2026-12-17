@@ -441,23 +441,13 @@
 
         .map-button-row {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr)) 30px;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 8px;
             width: 100%;
             /* 每個按鈕寬度為原設計的 3/4（139.5px → 105px） */
             max-width: 480px;
             margin-left: auto;   /* 整列靠右下排列，維持「右下角」的操作習慣 */
             align-items: center;
-        }
-
-        #hiddenRow {
-            display: none;
-            width: 100%;
-            animation: slideUp 0.3s ease-out;
-            /* 只剩「地籍地圖」「學校」兩顆，各 105px（與第一列同寬）+ 尾欄 30px；
-               整列靠右收攏，右緣與第一列「地圖」對齊 */
-            grid-template-columns: minmax(0, 105px) minmax(0, 105px) 30px;
-            justify-content: end;
         }
 
         .map-button {
@@ -523,67 +513,6 @@
             background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Crect width='100' height='100' fill='%23e8b400'/%3E%3Cpath d='M0,0 H66.7 C71.7,8 71.7,17 66.7,25 C61.7,33 61.7,42 66.7,50 C71.7,58 71.7,67 66.7,75 C61.7,83 61.7,92 66.7,100 H0 Z' fill='%231f7a4d'/%3E%3Cpath d='M0,0 H33.3 C38.3,8 38.3,17 33.3,25 C28.3,33 28.3,42 33.3,50 C38.3,58 38.3,67 33.3,75 C28.3,83 28.3,92 33.3,100 H0 Z' fill='%23c0273a'/%3E%3Cpath d='M34.2,0 C39.2,8 39.2,17 34.2,25 C29.2,33 29.2,42 34.2,50 C39.2,58 39.2,67 34.2,75 C29.2,83 29.2,92 34.2,100 L32.4,100 C27.4,92 27.4,83 32.4,75 C37.4,67 37.4,58 32.4,50 C27.4,42 27.4,33 32.4,25 C37.4,17 37.4,8 32.4,0 Z' fill='%23ffffff' fill-opacity='0.9'/%3E%3Cpath d='M67.6,0 C72.6,8 72.6,17 67.6,25 C62.6,33 62.6,42 67.6,50 C72.6,58 72.6,67 67.6,75 C62.6,83 62.6,92 67.6,100 L65.8,100 C60.8,92 60.8,83 65.8,75 C70.8,67 70.8,58 65.8,50 C60.8,42 60.8,33 65.8,25 C70.8,17 70.8,8 65.8,0 Z' fill='%23ffffff' fill-opacity='0.9'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
         }
 
-        /* === 收合鈕：立體深灰 ▼（7 秒一次反光；展開時先反轉、再漸變為棕色） === */
-        #toggleBtn {
-            background: transparent;
-            border: none;
-            box-shadow: none;
-            width: 100%;
-            padding: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            -webkit-tap-highlight-color: transparent;
-            transform-origin: 50% 50%;
-            /* 反轉較快（0.34s）且帶極輕微回彈；顏色漸變延後 0.3s 才開始，形成「先反轉、後變色」 */
-            transition: transform 0.34s cubic-bezier(0.34, 1.32, 0.64, 1);
-        }
-
-        #toggleBtn .chev {
-            display: block;
-            width: 22px;
-            height: 22px;
-            filter: drop-shadow(0 1.5px 1.1px rgba(0, 0, 0, 0.8));
-        }
-
-        /* 深灰立體本體（底層，常駐） */
-        #toggleBtn .chev-body-grey { opacity: 1; }
-
-        /* 棕色本體（上層），僅在展開時淡入 */
-        #toggleBtn .chev-body-brown {
-            opacity: 0;
-            transition: opacity 0.5s ease;
-        }
-        #toggleBtn.rotated .chev-body-brown {
-            opacity: 1;
-            transition-delay: 0.3s;
-        }
-
-        /* 反光帶：每 7 秒由左至右掠過一次（以三角形為遮罩，不會溢出外形） */
-        #toggleBtn .chev-shine {
-            animation: chevShine 7s cubic-bezier(0.5, 0, 0.5, 1) infinite;
-        }
-        @keyframes chevShine {
-            0%   { transform: translateX(-30px); }
-            18%  { transform: translateX(30px); }
-            100% { transform: translateX(30px); }
-        }
-
-        #toggleBtn:hover { transform: scale(1.1); }
-        #toggleBtn.rotated { transform: rotate(180deg) scale(1.1); }
-        #toggleBtn.rotated:hover { transform: rotate(180deg) scale(1.18); }
-
-        @media (prefers-reduced-motion: reduce) {
-            #toggleBtn .chev-shine { animation: none; opacity: 0; }
-            #toggleBtn .chev-body-brown { transition-delay: 0s; transition-duration: 0.01s; }
-        }
-
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
         .footer-info {
             margin-top: 20px;
             text-align: center;
@@ -639,7 +568,7 @@
             }
 
             .map-button-row {
-                grid-template-columns: repeat(4, minmax(0, 1fr)) 25px;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
                 gap: 5px;
                 width: 100%;
                 max-width: none;   /* 手機：按鈕列維持滿版 */
@@ -652,21 +581,18 @@
                 width: 100%;
                 letter-spacing: -0.2px;
             }
-
-            #toggleBtn { width: 100%; padding: 0; margin: 0; }
-            #toggleBtn .chev { width: 19px; height: 19px; }
         }
     </style>
 
+    <!-- Google Analytics（合法位置：在 head 內最末，CSS 之後） -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-EZTW98Q8GK"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-EZTW98Q8GK');
+    </script>
 </head>
-
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-EZTW98Q8GK"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-EZTW98Q8GK');
-</script> 
 
 <body oncontextmenu="return false;" data-page-node-id="BEAFI4OCHvC0eMC0P7FVwG">
 
@@ -703,50 +629,8 @@
             <a href="salary_calculator.html" data-page-node-id="go1yV34GoSAAZWNmFw1wox"><button class="map-button" data-page-node-id="Zk90dJsMxTZDZi90hHKNGE">💰 薪俸</button></a>
             <a href="age_calculator.html" data-page-node-id="HADqdJdtXnvpQ4dtZBG2zJ"><button class="map-button" data-page-node-id="PdeGQ3C8PwANBZjEz8PPbi">🧮 年齡</button></a>
             <a href="map.html" data-page-node-id="nnWAJx4g9tdCnTMLHhBXvS"><button class="map-button" data-page-node-id="aGLDCHl45AETFz7nwn1bv0">🗺️ 地圖</button></a>
-            <button id="toggleBtn" data-page-node-id="BcaoukZSpsvdijDF7xDHi8" type="button" aria-label="展開更多連結" aria-expanded="false"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-                <defs>
-                    <linearGradient id="chevGrey" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#a6a6a6"/>
-                        <stop offset="32%" stop-color="#6c6c6c"/>
-                        <stop offset="72%" stop-color="#3a3a3a"/>
-                        <stop offset="100%" stop-color="#161616"/>
-                    </linearGradient>
-                    <linearGradient id="chevBrown" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stop-color="#e8bd4e"/>
-                        <stop offset="38%" stop-color="#b08d00"/>
-                        <stop offset="100%" stop-color="#574400"/>
-                    </linearGradient>
-                    <linearGradient id="chevBevel" gradientUnits="userSpaceOnUse" x1="4" y1="0" x2="20" y2="0">
-                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-                        <stop offset="25%" stop-color="#ffffff" stop-opacity="0.38"/>
-                        <stop offset="75%" stop-color="#ffffff" stop-opacity="0.38"/>
-                        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-                    </linearGradient>
-                    <linearGradient id="chevShineGrad" x1="0" y1="0.1" x2="1" y2="0.9">
-                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
-                        <stop offset="43%" stop-color="#ffffff" stop-opacity="0"/>
-                        <stop offset="50%" stop-color="#ffffff" stop-opacity="0.62"/>
-                        <stop offset="57%" stop-color="#ffffff" stop-opacity="0"/>
-                        <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
-                    </linearGradient>
-                    <mask id="chevTriMask" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-                        <polygon points="4,5.5 20,5.5 12,18.5" fill="#ffffff" stroke="#ffffff" stroke-width="3.4" stroke-linejoin="round"/>
-                    </mask>
-                </defs>
-                <polygon class="chev-body-grey" points="4,5.5 20,5.5 12,18.5" fill="url(#chevGrey)" stroke="url(#chevGrey)" stroke-width="3.4" stroke-linejoin="round"/>
-                <polygon class="chev-body-brown" points="4,5.5 20,5.5 12,18.5" fill="url(#chevBrown)" stroke="url(#chevBrown)" stroke-width="3.4" stroke-linejoin="round"/>
-                <g mask="url(#chevTriMask)">
-                    <path d="M4 5.5 L20 5.5" stroke="url(#chevBevel)" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-                    <rect class="chev-shine" x="0" y="0" width="26" height="24" fill="url(#chevShineGrad)"/>
-                </g>
-            </svg></button>
         </div>
-        
-        <div class="map-button-row" id="hiddenRow" data-page-node-id="h39iqYL4eFtpJCpieCVV2Z">
-            <a href="https://webmap.gis.gov.mo/InetGIS/chn/index.html" target="_blank" rel="noopener noreferrer" data-page-node-id="ve8QPVd8jQi84BElaEcwgB"><button class="map-button" data-page-node-id="Ug8IMM4upVGq97flAQKMTY">地籍地圖</button></a>
-            <a href="school_map.html" data-page-node-id="EqTqXECq2micHcvLGCtBWP"><button class="map-button" data-page-node-id="CMcRcNRs1U9ztz1AmZuNA6">🏫 學校</button></a>
-        </div>
-        <!-- 浮動圓鈕：固定於導航列右上外側（收合箭頭上方），不隨展開列移動 -->
+        <!-- 浮動圓鈕：固定於導航列右上外側，不隨展開列移動 -->
         <a href="cleanhands_hub.html" class="map-button map-button-wave map-button-hub-fab" data-page-node-id="UG8mdGPIbbeDYZW6MjxS4t" aria-label="Hub：牌照場所、旅遊快訊、巴士站資訊" title="Hub｜牌照場所、旅遊快訊、巴士站資訊">💡Hub</a>
     </div>
 
@@ -1135,57 +1019,11 @@
         document.getElementById('locateBtn').href = resolveMapUrl();
     }
 
-    // === 底部導航欄折疊邏輯 ===
-    function initNavToggle() {
-        const toggleBtn = document.getElementById('toggleBtn');
-        const hiddenRow = document.getElementById('hiddenRow');
-        const navContainer = document.getElementById('navContainer');
-        let isOpen = false;
-
-        toggleBtn.addEventListener('click', function(e) {
-            e.stopPropagation();
-            isOpen = !isOpen;
-            toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-            
-            if (isOpen) {
-                hiddenRow.style.display = 'grid';
-                toggleBtn.classList.add('rotated');
-            } else {
-                hiddenRow.style.display = 'none';
-                toggleBtn.classList.remove('rotated');
-            }
-        });
-
-        document.addEventListener('click', function(e) {
-            if (isOpen && !navContainer.contains(e.target)) {
-                isOpen = false;
-                toggleBtn.setAttribute('aria-expanded', 'false');
-                hiddenRow.style.display = 'none';
-                toggleBtn.classList.remove('rotated');
-            }
-        });
-    }
-
-    // === 依「展開後」的實際列高回推 <body> 底部留白 ===
-    // 用途：固定底欄必然會浮在內容之上，因此需在文件尾端預留等高的空間，
-    //      否則捲到最底時，最後一段內容仍會被按鈕列蓋住。
-    // 注意：一律以「展開狀態」量測，這樣展開時留白不會變動，
-    //      內容也就不會在點擊收合鈕時突然位移（js 只影響 padding，不造成重排跳動）。
+    // === 依底欄實際高度回推 <body> 底部留白，避免內容被按鈕列蓋住 ===
     function syncNavSpacer() {
         const nav = document.getElementById('navContainer');
-        const hiddenRow = document.getElementById('hiddenRow');
-        if (!nav || !hiddenRow) return;
-
-        const prevDisplay = hiddenRow.style.display;
-        const prevVisibility = hiddenRow.style.visibility;
-
-        hiddenRow.style.display = 'grid';
-        hiddenRow.style.visibility = 'hidden';   // 只為量測而展開，不顯示，避免畫面閃動
-        const fullHeight = nav.getBoundingClientRect().height;
-        hiddenRow.style.display = prevDisplay || 'none';
-        hiddenRow.style.visibility = prevVisibility || '';
-
-        document.body.style.paddingBottom = Math.ceil(fullHeight + 20) + 'px';
+        if (!nav) return;
+        document.body.style.paddingBottom = Math.ceil(nav.getBoundingClientRect().height + 20) + 'px';
     }
 
     function init() {
@@ -1193,7 +1031,6 @@
         updateTimeDisplays();
         updateMainDisplay();
         initLocateButton();
-        initNavToggle(); 
         syncNavSpacer();
         window.addEventListener('resize', syncNavSpacer);
         setInterval(updateTimeDisplays, 1000);
